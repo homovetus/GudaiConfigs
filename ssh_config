@@ -10,8 +10,23 @@ Host BADC0DED
   SetEnv TERM=xterm-256color
   User core
 
+Host BADC0DED-CF
+  HostName 167.179.100.199
+  User core
+
 Host FABACEAE
   HostName 67.230.171.28
   IdentityFile ~/.ssh/homovetus
   SetEnv TERM=xterm-256color
   User root
+
+Host FABACEAE-CF
+  HostName 67.230.171.28
+  User root
+
+Host *-CF *.cf
+  IdentityFile ~/.ssh/homovetus
+  SetEnv TERM=xterm-256color
+  ProxyCommand ~/.ssh/ws-proxy %h %p
+  ServerAliveInterval 30
+  ServerAliveCountMax 3

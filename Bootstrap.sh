@@ -174,7 +174,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     echo "---------------------------------------------------"
     log_info "Detected macOS..."
     install_config "lazygit.yml" "$HOME/Library/Application Support/lazygit/config.yml"
-    install_config "Surge.conf" "$HOME/Library/Application Support/Surge/Profiles/Default.conf"
+    link_item "$HOME/Documents/Surge/macOS.conf" "$HOME/Library/Application Support/Surge/Profiles/macOS.conf"
 
     copy_ssh_key "$HOME/Documents/SSHKeys/homovetus"
     copy_ssh_key "$HOME/Documents/SSHKeys/homovetus.pub"
