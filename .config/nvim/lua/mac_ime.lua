@@ -75,8 +75,9 @@ function M.save_and_set_latin()
 		return
 	end
 
-	local result = vim.system({ bin_path, "switch", DEFAULT_LATIN }, { text = true }):wait()
-	if result.code == 0 and result.stdout ~= "" then
+	local proc = vim.system({ bin_path, "switch", DEFAULT_LATIN }, { text = true })
+	local result = vim.npcall(proc.wait, proc)
+	if result and result.code == 0 and result.stdout ~= "" then
 		last_ime = vim.trim(result.stdout)
 	end
 end
