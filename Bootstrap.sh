@@ -166,6 +166,7 @@ install_config ".config"     "$HOME/.config"
 install_config ".gitconfig"  "$HOME/.gitconfig"
 install_config ".ideavimrc"  "$HOME/.ideavimrc"
 install_config ".vimrc"      "$HOME/.vimrc"
+install_config ".zprofile"   "$HOME/.zprofile"
 install_config ".zshrc"      "$HOME/.zshrc"
 install_config "ssh_config"  "$HOME/.ssh/config"
 

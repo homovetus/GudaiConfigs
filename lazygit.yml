@@ -1,6 +1,7 @@
 git:
-  pagers:
-    - externalDiffCommand: difft --display=inline
+  diffRenderers:
+    - command: difft --display=inline
+      type: extDiff
 gui:
   nerdFontsVersion: "3"
   scrollHeight: 10

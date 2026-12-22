@@ -27,6 +27,7 @@ filetype plugin indent on
 syntax enable
 
 let g:netrw_banner=0    " hide banner
+let g:netrw_keepdir = 0
 let g:netrw_liststyle=3 " tree view
 let g:netrw_winsize=25  " 25 %
 
