@@ -44,7 +44,7 @@ local function ensure_binary()
 		return
 	end
 
-	local tmp_swift = os.tmpname() .. ".swift"
+	local tmp_swift = vim.fn.tempname() .. ".swift"
 	local tmp_bin = bin_path .. ".tmp"
 	local f = io.open(tmp_swift, "w")
 	if not f then
@@ -83,21 +83,13 @@ function M.save_and_set_latin()
 end
 
 function M.setup()
-	if vim.fn.has("mac") ~= 1 then
-		return
-	end
+	if vim.fn.has("mac") ~= 1 then return end
 
 	ensure_binary()
 
 	local group = vim.api.nvim_create_augroup("NativeMacOSIME", { clear = true })
-	vim.api.nvim_create_autocmd("InsertLeave", {
-		group = group,
-		callback = M.save_and_set_latin,
-	})
-	vim.api.nvim_create_autocmd("InsertEnter", {
-		group = group,
-		callback = M.restore_ime,
-	})
+	vim.api.nvim_create_autocmd("InsertLeave", { group = group, callback = M.save_and_set_latin })
+	vim.api.nvim_create_autocmd("InsertEnter", { group = group, callback = M.restore_ime })
 end
 
 return M
