@@ -141,7 +141,7 @@ else
 	end, { desc = "Toggle outline" })
 
 	local term_buf, term_win
-	map({ "n", "i", "t" }, "<C-\\>", function()
+	map({ "n", "i", "t" }, "<C-`>", function()
 		if term_win and api.nvim_win_is_valid(term_win) then
 			if #api.nvim_tabpage_list_wins(0) > 1 then
 				api.nvim_win_close(term_win, true)
